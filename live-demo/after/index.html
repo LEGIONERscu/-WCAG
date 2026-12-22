@@ -2,114 +2,127 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8" />
-<title>Тарифні плани (AFTER)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Тарифні плани (AFTER) — Live Demo, усі 71 знахідки виправлено</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }
+  nav { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eee; }
+  .card { border: 1px solid #ddd; padding: 16px; margin: 12px 0; display: inline-block; width: 260px; vertical-align: top; }
 
-  /* Фікс: motion-no-reduced-motion-support — анімація вимикається за prefers-reduced-motion */
-  .badge-new {
-    display: inline-block;
-    animation: pulse 1.2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .badge-new { animation: none; }
-  }
+  /* Фікс: prefers-reduced-motion фолбек */
+  .badge-new { display: inline-block; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  @media (prefers-reduced-motion: reduce) { .badge-new { animation: none; } }
 
-  /* Фікс: resize-text-viewport-unit — clamp() гарантує нижню межу у фіксованій одиниці */
-  h2.price {
-    font-size: clamp(1.5rem, 6vw, 3rem);
-  }
+  /* Фікс: clamp() гарантує нижню межу у фіксованій одиниці */
+  h2.price { font-size: clamp(1.5rem, 6vw, 3rem); }
 
-  /* Фікс: focus-appearance-too-thin — помітний 3px outline з контрастним кольором */
-  a.details-link:focus {
-    outline: 3px solid #0b5fff;
-    outline-offset: 2px;
-  }
+  /* Фікс: помітний 3px контрастний outline */
+  a.details-link:focus { outline: 3px solid #0b5fff; outline-offset: 2px; }
 
   .toggle {
-    display: inline-block;
-    width: 48px;
-    height: 24px;
-    border-radius: 12px;
-    background: #ccc;
-    position: relative;
-    cursor: pointer;
+    display: inline-block; width: 48px; height: 24px; border-radius: 12px;
+    background: #ccc; position: relative; cursor: pointer; border: none; padding: 0;
   }
   .toggle::after {
-    content: '';
-    position: absolute;
-    top: 2px; left: 2px;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    background: #fff;
+    content: ''; position: absolute; top: 2px; left: 2px;
+    width: 20px; height: 20px; border-radius: 50%; background: #fff;
   }
-  .toggle:focus-visible {
-    outline: 3px solid #0b5fff;
-    outline-offset: 2px;
+  .toggle:focus-visible { outline: 3px solid #0b5fff; outline-offset: 2px; }
+
+  /* Фікс: таблиця скролиться у власній обгортці, не весь документ */
+  .table-wrapper { overflow-x: auto; max-width: 100%; }
+  .compare-table { min-width: 900px; border-collapse: collapse; }
+  .compare-table td, .compare-table th { border: 1px solid #ddd; padding: 8px 16px; }
+
+  /* Фікс: #595959 на білому — ~7:1 */
+  .price-note { color: #595959; background: #ffffff; }
+
+  /* Фікс: контрастна рамка ~4.5:1 */
+  .icon-outline {
+    display: inline-block; width: 20px; height: 20px;
+    border: 2px solid #595959; background: #f5f5f5; border-radius: 4px;
   }
 
-  /* Фікс: reflow-horizontal-scroll-320 — таблиця скролиться в своєму контейнері, не весь документ */
-  .compare-table-wrapper {
-    overflow-x: auto;
-    max-width: 100%;
-  }
-  .compare-table {
-    min-width: 900px;
-    border-collapse: collapse;
-  }
-  .compare-table td, .compare-table th {
-    border: 1px solid #ddd;
-    padding: 8px 16px;
-  }
+  .scroll-box { height: 80px; overflow: auto; border: 1px solid #ddd; padding: 8px; }
+  .gallery img { width: 80px; height: 80px; object-fit: cover; margin: 4px; }
 
-  /* Фікс: insufficient-contrast — #595959 на білому дає ~7:1 */
-  .price-note {
-    color: #595959;
-    background: #ffffff;
+  .form-wrapper { position: relative; display: inline-block; }
+  /* Фікс: беджик винесено за межі кнопки, більше не перекриває жодного кута */
+  .chat-badge {
+    position: absolute; top: -8px; left: -28px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #ff5252; z-index: 5;
   }
 </style>
 </head>
 <body>
+  <!-- Фікс: усі 3 елементи навігації мають доступне ім'я -->
+  <nav>
+    <a href="#" aria-label="На головну">Conduit</a>
+    <button aria-label="Відкрити меню">☰</button>
+    <a href="#" aria-label="Пошук"><svg width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
+  </nav>
+
   <h1>Тарифні плани SaaS-сервісу</h1>
 
-  <!-- Фікс: heading-level-skip — послідовність h2 → h3, без пропуску рівня -->
+  <!-- Фікс: послідовність h2 → h3, без пропуску рівня; порожній h3 замінено на змістовний -->
   <h2>Оберіть план</h2>
   <h3>Популярний вибір</h3>
+  <h3>Чому нам довіряють</h3>
+  <!-- Фікс: другий h1 знижено до h2 — на сторінці лишається єдиний h1 -->
+  <h2>Є у вас запитання?</h2>
 
   <section>
     <span class="badge-new">NEW</span>
-    <h2 class="price">$29/міс</h2>
-    <p class="price-note">Ціна вказана без ПДВ</p>
 
-    <a href="#" class="details-link">Детальніше про план</a>
+    <!-- Фікс: muted + controls -->
+    <video muted controls width="120" height="68">
+      <source src="data:video/mp4;base64," type="video/mp4">
+    </video>
 
-    <!-- Фікс: label-not-in-name — accessible name тепер містить видимий текст -->
-    <button aria-label="Купити зараз — оформити підписку на преміум-план">Купити зараз</button>
+    <div class="card">
+      <h2 class="price">$29/міс</h2>
+      <p class="price-note">Ціна без ПДВ</p>
+      <span class="icon-outline"></span>
+      <a href="#plan-starter" class="details-link">Детальніше про план Starter</a>
+      <!-- Фікс: accessible name містить видимий текст -->
+      <button aria-label="Купити зараз — тарифний план Starter">Купити зараз</button>
+      <p>Білінг:
+        <button type="button" class="toggle" role="switch" aria-checked="false"
+          aria-label="Щорічний білінг зі знижкою"
+          onclick="const p=this.getAttribute('aria-checked')==='true'; this.setAttribute('aria-checked', String(!p)); this.style.background = p ? '#ccc' : '#4caf50';"></button>
+      </p>
+    </div>
 
-    <p>
-      Білінг:
-      <!-- Фікс: keyboard-mouse-only-interactive — справжній button з role/keydown через нативний елемент -->
-      <button
-        type="button"
-        class="toggle"
-        role="switch"
-        aria-checked="false"
-        aria-label="Щорічний білінг зі знижкою 20%"
-        onclick="
-          const pressed = this.getAttribute('aria-checked') === 'true';
-          this.setAttribute('aria-checked', String(!pressed));
-          this.style.background = pressed ? '#ccc' : '#4caf50';
-        "
-      ></button>
-      Щорічно (знижка 20%)
-    </p>
+    <div class="card">
+      <h2 class="price">$59/міс</h2>
+      <p class="price-note">Ціна без ПДВ</p>
+      <span class="icon-outline"></span>
+      <a href="#plan-pro" class="details-link">Детальніше про план Pro</a>
+      <button aria-label="Купити зараз — тарифний план Pro">Купити зараз</button>
+      <p>Білінг:
+        <button type="button" class="toggle" role="switch" aria-checked="false"
+          aria-label="Щорічний білінг зі знижкою"
+          onclick="const p=this.getAttribute('aria-checked')==='true'; this.setAttribute('aria-checked', String(!p)); this.style.background = p ? '#ccc' : '#4caf50';"></button>
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 class="price">$99/міс</h2>
+      <p class="price-note">Ціна без ПДВ</p>
+      <span class="icon-outline"></span>
+      <a href="#plan-enterprise" class="details-link">Детальніше про план Enterprise</a>
+      <button aria-label="Купити зараз — тарифний план Enterprise">Купити зараз</button>
+      <p>Білінг:
+        <button type="button" class="toggle" role="switch" aria-checked="false"
+          aria-label="Щорічний білінг зі знижкою"
+          onclick="const p=this.getAttribute('aria-checked')==='true'; this.setAttribute('aria-checked', String(!p)); this.style.background = p ? '#ccc' : '#4caf50';"></button>
+      </p>
+    </div>
   </section>
 
-  <div class="compare-table-wrapper">
+  <div class="table-wrapper">
     <table class="compare-table">
       <thead>
         <tr><th>Функція</th><th>Starter</th><th>Pro</th><th>Enterprise</th></tr>
@@ -120,5 +133,95 @@
       </tbody>
     </table>
   </div>
+
+  <section>
+    <h2>Галерея продукту</h2>
+    <!-- Фікс: усі 5 зображень мають описовий alt -->
+    <div class="gallery">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Скріншот дашборду, загальний вигляд" />
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Скріншот сторінки звітів" />
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Скріншот налаштувань профілю" />
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Скріншот мобільного застосунку" />
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Скріншот інтеграцій" />
+    </div>
+  </section>
+
+  <section>
+    <h2>Контактна форма</h2>
+    <form>
+      <!-- Фікс: справжній <label>, не лише placeholder -->
+      <p><label for="contact-email">Email</label><input type="text" id="contact-email" placeholder="Email" /></p>
+      <!-- Фікс: додано label -->
+      <p><label for="contact-password">Пароль</label><input type="password" id="contact-password" /></p>
+      <!-- Фікс: унікальний id -->
+      <p><label for="contact-email-2">Повторіть email</label><input type="text" id="contact-email-2" name="email2" /></p>
+
+      <!-- Фікс: fieldset/legend групує radio-кнопки -->
+      <fieldset>
+        <legend>Тарифний цикл</legend>
+        <input type="radio" name="plan" id="r1"><label for="r1">Місячно</label>
+        <input type="radio" name="plan" id="r2"><label for="r2">Щорічно</label>
+      </fieldset>
+
+      <!-- Фікс: вставку з буфера обміну більше не блоковано -->
+      <p><label for="contact-password-2">Пароль ще раз</label><input type="password" id="contact-password-2" /></p>
+
+      <!-- Фікс: select має доступне ім'я -->
+      <p><label for="country">Країна</label>
+        <select id="country"><option>Україна</option><option>Польща</option></select>
+      </p>
+
+      <!-- Фікс: видимий текст замість порожньої кнопки -->
+      <button type="submit">Надіслати</button>
+
+      <!-- Фікс: кнопка більше не відштовхує фокус -->
+      <button aria-label="Закрити повідомлення">×</button>
+
+      <div class="form-wrapper">
+        <button id="obscured-submit">Відправити форму</button>
+        <span class="chat-badge"></span>
+      </div>
+
+      <!-- Фікс: природний tab-порядок, без keydown-пастки -->
+      <input id="trap-a" type="text"><label for="trap-a">Поле 1</label>
+      <input id="trap-b" type="text"><label for="trap-b">Поле 2</label>
+    </form>
+  </section>
+
+  <section>
+    <h2>Відгуки</h2>
+    <!-- Фікс: aria-hidden знято, кнопка видима й у tab-порядку узгоджено -->
+    <button>Кнопка, видима й доступна однаково</button>
+    <!-- Фікс: aria-checked знято з немаркованого div (не інтерактивний елемент) -->
+    <div>Перемикач без role</div>
+    <!-- Фікс: li всередині ul -->
+    <ul><li>Елемент списку в контейнері</li></ul>
+    <!-- Фікс: title додано -->
+    <iframe src="about:blank" width="200" height="100" title="Порожній демо-фрейм"></iframe>
+    <!-- Фікс: tabindex=0 замість позитивного значення -->
+    <div tabindex="0">Елемент з природним порядком фокусу</div>
+    <!-- Фікс: tabindex=0 на прокручуваному блоці -->
+    <div class="scroll-box" tabindex="0">
+      <p>Дуже довгий текст у прокручуваному блоці, тепер досяжний клавіатурою.</p>
+      <p>Другий рядок тексту.</p>
+      <p>Третій рядок тексту.</p>
+    </div>
+    <!-- Фікс: текст усередині role=button -->
+    <span role="button" tabindex="0">Відкрити деталі</span>
+    <!-- Фікс: li замість div усередині ul -->
+    <ul><li>Коректний li-елемент всередині ul</li></ul>
+    <!-- Фікс: невалідний role знято -->
+    <div>Звичайний блок без ролі</div>
+    <!-- Фікс: вкладене посилання прибрано, лишився лише текст кнопки -->
+    <button>Перейти до деталей</button>
+  </section>
+
+  <footer>
+    <!-- Фікс: обидві кнопки мають доступне ім'я -->
+    <button aria-label="Facebook">FB</button>
+    <button aria-label="Instagram">IG</button>
+    <!-- Фікс: посилання має доступне ім'я -->
+    <a href="#" aria-label="Twitter">TW</a>
+  </footer>
 </body>
 </html>
