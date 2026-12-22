@@ -1,90 +1,115 @@
 <!doctype html>
-<html lang="uk">
+<html lang="ukr-UA-xyz123">
 <head>
 <meta charset="utf-8" />
-<title>Тарифні плани (BEFORE)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<title>Тарифні плани (BEFORE) — Live Demo, ~55 посіяних багів</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }
+  nav { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eee; }
+  .card { border: 1px solid #ddd; padding: 16px; margin: 12px 0; display: inline-block; width: 260px; vertical-align: top; }
 
-  /* Дефект: motion-no-reduced-motion-support — анімація без prefers-reduced-motion фолбека */
-  .badge-new {
-    display: inline-block;
-    animation: pulse 1.2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-  }
+  /* BUG 22: motion-no-reduced-motion-support — анімація без prefers-reduced-motion */
+  .badge-new { display: inline-block; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 
-  /* Дефект: resize-text-viewport-unit — font-size у vw без clamp()/max() */
-  h2.price {
-    font-size: 6vw;
-  }
+  /* BUG 24,25,26: resize-text-viewport-unit — font-size у vw без clamp()/max() */
+  h2.price { font-size: 6vw; }
 
-  /* Дефект: focus-appearance-too-thin — кастомний 1px outline замість видимого фокус-індикатора */
-  a.details-link:focus {
-    outline: 1px solid #ccc;
-    outline-offset: 0;
-  }
+  /* BUG 13,14,15: focus-appearance-too-thin — кастомний 1px outline */
+  a.details-link:focus { outline: 1px solid #ccc; outline-offset: 0; }
 
   .toggle {
-    display: inline-block;
-    width: 48px;
-    height: 24px;
-    border-radius: 12px;
-    background: #ccc;
-    position: relative;
-    cursor: pointer;
+    display: inline-block; width: 48px; height: 24px; border-radius: 12px;
+    background: #ccc; position: relative; cursor: pointer;
   }
   .toggle::after {
-    content: '';
-    position: absolute;
-    top: 2px; left: 2px;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    background: #fff;
+    content: ''; position: absolute; top: 2px; left: 2px;
+    width: 20px; height: 20px; border-radius: 50%; background: #fff;
   }
 
-  /* Дефект: reflow-horizontal-scroll-320 — фіксована мінімальна ширина таблиці порівняння */
-  .compare-table {
-    min-width: 900px;
-    border-collapse: collapse;
-  }
-  .compare-table td, .compare-table th {
-    border: 1px solid #ddd;
-    padding: 8px 16px;
+  /* BUG 27: reflow-horizontal-scroll-320 — фіксована мінімальна ширина, без overflow-wrapper */
+  .compare-table { min-width: 900px; border-collapse: collapse; }
+  .compare-table td, .compare-table th { border: 1px solid #ddd; padding: 8px 16px; }
+
+  /* BUG 4,5,6: contrast-insufficient — ~2.8:1 на білому */
+  .price-note { color: #9e9e9e; background: #ffffff; }
+
+  /* BUG 7: contrast-non-text-insufficient — тонка іконка-рамка ~1.4:1 на фоні картки */
+  .icon-outline {
+    display: inline-block; width: 20px; height: 20px;
+    border: 2px solid #e8e8e8; background: #f5f5f5; border-radius: 4px;
   }
 
-  /* Дефект: insufficient-contrast — текст ціни на білому фоні ~2.8:1 */
-  .price-note {
-    color: #9e9e9e;
-    background: #ffffff;
+  .scroll-box { height: 80px; overflow: auto; border: 1px solid #ddd; padding: 8px; }
+  .gallery img { width: 80px; height: 80px; object-fit: cover; margin: 4px; }
+
+  /* BUG 20: focus-obscured-enhanced — беджик перекриває нижній правий кут кнопки */
+  .form-wrapper { position: relative; display: inline-block; }
+  .chat-badge {
+    position: absolute; bottom: -8px; right: -8px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #ff5252; z-index: 5;
   }
 </style>
 </head>
 <body>
+  <!-- BUG 01: link-name (axe) — логотип без тексту/aria-label -->
+  <!-- BUG 02: button-name (axe) — гамбургер без тексту -->
+  <!-- BUG 03: link-name (axe) — іконка пошуку без тексту -->
+  <nav>
+    <a href="#"></a>
+    <button></button>
+    <a href="#"><svg width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
+  </nav>
+
   <h1>Тарифні плани SaaS-сервісу</h1>
 
-  <!-- Дефект: heading-level-skip — h2 → h4, пропущено h3 -->
+  <!-- BUG 08: heading-level-skip — h2 → h4, пропущено h3 -->
   <h2>Оберіть план</h2>
   <h4>Популярний вибір</h4>
+  <!-- BUG 09: heading-empty-text -->
+  <h3></h3>
+  <!-- BUG 10: heading-h1-multiple — другий h1 на сторінці -->
+  <h1>Є у вас запитання?</h1>
 
   <section>
     <span class="badge-new">NEW</span>
-    <h2 class="price">$29/міс</h2>
-    <p class="price-note">Ціна вказана без ПДВ</p>
 
-    <a href="#" class="details-link">Детальніше про план</a>
+    <!-- BUG 23: motion-autoplay-no-control -->
+    <video autoplay width="120" height="68">
+      <source src="data:video/mp4;base64," type="video/mp4">
+    </video>
 
-    <!-- Дефект: label-not-in-name — видимий текст "Купити зараз" не міститься в aria-label -->
-    <button aria-label="Submit purchase order for premium subscription plan">Купити зараз</button>
+    <div class="card">
+      <h2 class="price">$29/міс</h2>
+      <p class="price-note">Ціна без ПДВ</p>
+      <span class="icon-outline"></span>
+      <a href="#plan-starter" class="details-link">Детальніше</a>
+      <!-- BUG 11: label-not-in-name -->
+      <button aria-label="Submit purchase order for starter plan">Купити зараз</button>
+      <p>Білінг: <span class="toggle" onclick="this.style.background = this.style.background === 'rgb(76,175,80)' ? '#ccc' : 'rgb(76,175,80)'"></span></p>
+    </div>
 
-    <p>
-      Білінг:
-      <!-- Дефект: keyboard-mouse-only-interactive — кастомний toggle без tabindex/role/keydown -->
-      <span class="toggle" onclick="this.style.background = this.style.background === 'rgb(76, 175, 80)' ? '#ccc' : '#4caf50'"></span>
-      Щорічно (знижка 20%)
-    </p>
+    <div class="card">
+      <h2 class="price">$59/міс</h2>
+      <p class="price-note">Ціна без ПДВ</p>
+      <span class="icon-outline"></span>
+      <a href="#plan-pro" class="details-link">Детальніше</a>
+      <!-- BUG 12: label-not-in-name -->
+      <button aria-label="Submit purchase order for pro plan">Купити зараз</button>
+      <p>Білінг: <span class="toggle" onclick="this.style.background = this.style.background === 'rgb(76,175,80)' ? '#ccc' : 'rgb(76,175,80)'"></span></p>
+    </div>
+
+    <div class="card">
+      <h2 class="price">$99/міс</h2>
+      <p class="price-note">Ціна без ПДВ</p>
+      <span class="icon-outline"></span>
+      <a href="#plan-enterprise" class="details-link">Детальніше</a>
+      <!-- BUG 13: label-not-in-name -->
+      <button aria-label="Submit purchase order for enterprise plan">Купити зараз</button>
+      <p>Білінг: <span class="toggle" onclick="this.style.background = this.style.background === 'rgb(76,175,80)' ? '#ccc' : 'rgb(76,175,80)'"></span></p>
+    </div>
   </section>
 
   <table class="compare-table">
@@ -96,5 +121,100 @@
       <tr><td>Підтримка</td><td>Email</td><td>Email + чат</td><td>Персональний менеджер</td></tr>
     </tbody>
   </table>
+
+  <section>
+    <h2>Галерея продукту</h2>
+    <!-- BUG 28-32: image-alt (axe) x5 -->
+    <div class="gallery">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+    </div>
+  </section>
+
+  <section>
+    <h2>Контактна форма</h2>
+    <form>
+      <!-- BUG 16: form-field-placeholder-only-label -->
+      <p><input type="text" placeholder="Email" /></p>
+      <!-- BUG 33: label (axe) — зовсім без лейбла/placeholder -->
+      <p><input type="password" /></p>
+      <!-- BUG 34: duplicate-id (axe) — той самий id двічі -->
+      <p><input type="text" id="email" name="email2" /></p>
+
+      <!-- BUG 17: radio-group-not-labelled — без fieldset/legend -->
+      <p>
+        <input type="radio" name="plan" id="r1"><label for="r1">Місячно</label>
+        <input type="radio" name="plan" id="r2"><label for="r2">Щорічно</label>
+      </p>
+
+      <!-- BUG 18: auth-paste-blocked-minimum — inline onpaste блокує вставку -->
+      <p>Пароль: <input type="password" onpaste="return false" /></p>
+
+      <!-- BUG 35: select-name (axe) — select без жодного доступного імені -->
+      <select><option>Україна</option><option>Польща</option></select>
+
+      <!-- BUG 36: button-name (axe) — порожня submit-кнопка -->
+      <button type="submit"></button>
+
+      <!-- BUG 19: keyboard-self-blur-on-focus -->
+      <button onfocus="this.blur()" aria-label="Закрити повідомлення">×</button>
+
+      <div class="form-wrapper">
+        <button id="obscured-submit">Відправити форму</button>
+        <span class="chat-badge"></span>
+      </div>
+
+      <!-- BUG 21: keyboard-trap — реальна keydown-пастка -->
+      <input id="trap-a" type="text" placeholder="Поле 1">
+      <input id="trap-b" type="text" placeholder="Поле 2">
+      <script>
+        document.getElementById('trap-a').addEventListener('keydown', function (e) {
+          if (e.key === 'Tab') { e.preventDefault(); document.getElementById('trap-b').focus(); }
+        });
+        document.getElementById('trap-b').addEventListener('keydown', function (e) {
+          if (e.key === 'Tab') { e.preventDefault(); document.getElementById('trap-a').focus(); }
+        });
+      </script>
+    </form>
+  </section>
+
+  <section>
+    <h2>Відгуки</h2>
+    <!-- BUG 37: aria-hidden-focus (axe) -->
+    <button aria-hidden="true">Прихована кнопка, але в tab-порядку</button>
+    <!-- BUG 38: aria-allowed-attr / aria-valid-attr-value (axe) -->
+    <div aria-checked="true">Перемикач без role</div>
+    <!-- BUG 39: listitem (axe) — li поза ul/ol -->
+    <li>Елемент списку поза контейнером</li>
+    <!-- BUG 40: frame-title (axe) -->
+    <iframe src="about:blank" width="200" height="100"></iframe>
+    <!-- BUG 41: tabindex (axe) — позитивний tabindex ламає порядок -->
+    <div tabindex="5">Елемент з tabindex=5</div>
+    <!-- BUG 42: scrollable-region-focusable (axe) — скрол без tabindex -->
+    <div class="scroll-box">
+      <p>Дуже довгий текст у прокручуваному блоці без можливості дістатись клавіатурою.</p>
+      <p>Другий рядок тексту.</p>
+      <p>Третій рядок тексту.</p>
+    </div>
+    <!-- BUG 43: aria-command-name (axe) — role=button без імені -->
+    <span role="button" tabindex="0"></span>
+    <!-- BUG 44: list (axe) — ul із недопустимим прямим нащадком -->
+    <ul><div>Не li-елемент всередині ul</div></ul>
+    <!-- BUG 45: aria-roles (axe) — невалідне значення role -->
+    <div role="banner-xyz">Невалідний role</div>
+    <!-- BUG 46: nested-interactive (axe) — посилання всередині кнопки -->
+    <button><a href="#">Вкладене посилання</a></button>
+  </section>
+
+  <footer>
+    <!-- BUG 47,48: button-name (axe) x2 -->
+    <button></button>
+    <button></button>
+    <!-- BUG 49: link-name (axe) -->
+    <a href="#"></a>
+  </footer>
 </body>
 </html>
