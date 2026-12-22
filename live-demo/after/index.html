@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<title>Тарифні плани (AFTER)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }
+
+  /* Фікс: motion-no-reduced-motion-support — анімація вимикається за prefers-reduced-motion */
+  .badge-new {
+    display: inline-block;
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .badge-new { animation: none; }
+  }
+
+  /* Фікс: resize-text-viewport-unit — clamp() гарантує нижню межу у фіксованій одиниці */
+  h2.price {
+    font-size: clamp(1.5rem, 6vw, 3rem);
+  }
+
+  /* Фікс: focus-appearance-too-thin — помітний 3px outline з контрастним кольором */
+  a.details-link:focus {
+    outline: 3px solid #0b5fff;
+    outline-offset: 2px;
+  }
+
+  .toggle {
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+    border-radius: 12px;
+    background: #ccc;
+    position: relative;
+    cursor: pointer;
+  }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .toggle:focus-visible {
+    outline: 3px solid #0b5fff;
+    outline-offset: 2px;
+  }
+
+  /* Фікс: reflow-horizontal-scroll-320 — таблиця скролиться в своєму контейнері, не весь документ */
+  .compare-table-wrapper {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .compare-table {
+    min-width: 900px;
+    border-collapse: collapse;
+  }
+  .compare-table td, .compare-table th {
+    border: 1px solid #ddd;
+    padding: 8px 16px;
+  }
+
+  /* Фікс: insufficient-contrast — #595959 на білому дає ~7:1 */
+  .price-note {
+    color: #595959;
+    background: #ffffff;
+  }
+</style>
+</head>
+<body>
+  <h1>Тарифні плани SaaS-сервісу</h1>
+
+  <!-- Фікс: heading-level-skip — послідовність h2 → h3, без пропуску рівня -->
+  <h2>Оберіть план</h2>
+  <h3>Популярний вибір</h3>
+
+  <section>
+    <span class="badge-new">NEW</span>
+    <h2 class="price">$29/міс</h2>
+    <p class="price-note">Ціна вказана без ПДВ</p>
+
+    <a href="#" class="details-link">Детальніше про план</a>
+
+    <!-- Фікс: label-not-in-name — accessible name тепер містить видимий текст -->
+    <button aria-label="Купити зараз — оформити підписку на преміум-план">Купити зараз</button>
+
+    <p>
+      Білінг:
+      <!-- Фікс: keyboard-mouse-only-interactive — справжній button з role/keydown через нативний елемент -->
+      <button
+        type="button"
+        class="toggle"
+        role="switch"
+        aria-checked="false"
+        aria-label="Щорічний білінг зі знижкою 20%"
+        onclick="
+          const pressed = this.getAttribute('aria-checked') === 'true';
+          this.setAttribute('aria-checked', String(!pressed));
+          this.style.background = pressed ? '#ccc' : '#4caf50';
+        "
+      ></button>
+      Щорічно (знижка 20%)
+    </p>
+  </section>
+
+  <div class="compare-table-wrapper">
+    <table class="compare-table">
+      <thead>
+        <tr><th>Функція</th><th>Starter</th><th>Pro</th><th>Enterprise</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Користувачів</td><td>1</td><td>10</td><td>Без ліміту</td></tr>
+        <tr><td>Підтримка</td><td>Email</td><td>Email + чат</td><td>Персональний менеджер</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
