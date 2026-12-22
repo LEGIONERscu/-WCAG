@@ -3,10 +3,30 @@
   "page": "static-html",
   "architecture": "Семантичний server-rendered HTML (gov/CMS-патерн)",
   "defects": [
-   { "ruleId": "heading-h1-missing", "module": "heading_validator", "wcagCriterion": "1.3.1", "expectedIn": "before" },
-   { "ruleId": "contrast-insufficient", "module": "contrast_analyzer", "wcagCriterion": "1.4.3", "expectedIn": "before" },
-   { "ruleId": "image-alt-generic-or-filename", "module": "label_analyzer", "wcagCriterion": "1.1.1", "expectedIn": "before" },
-   { "ruleId": "keyboard-positive-tabindex", "module": "keyboard_flow", "wcagCriterion": "2.4.3", "expectedIn": "before" }
+   {
+    "ruleId": "heading-h1-missing",
+    "module": "heading_validator",
+    "wcagCriterion": "1.3.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "contrast-insufficient",
+    "module": "contrast_analyzer",
+    "wcagCriterion": "1.4.3",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "image-alt-generic-or-filename",
+    "module": "label_analyzer",
+    "wcagCriterion": "1.1.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "keyboard-positive-tabindex",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.4.3",
+    "expectedIn": "before"
+   }
   ]
  },
  {
@@ -14,10 +34,30 @@
   "architecture": "Клієнтський SPA-віджет (модалка, fixed-хедер)",
   "note": "modal-input (#modal-input, type=email) підписаний лише placeholder'ом у ОБОХ варіантах — не навмисний before/after-дефект, а вже наявний баг базової розмітки, виявлений 2026-11-17 під час cross-scanner розслідування (pa11y/htmlcs H91 зловив, наш axe_core — ні, бо axe's label-правило приймає placeholder як достатню назву; validation-report-2026-11-17-lighthouse-pa11y.md). Додано як 'both' для регресійного покриття нового form-field-placeholder-only-label, не як виправлення сценарію before/after.",
   "defects": [
-   { "ruleId": "keyboard-trap", "module": "keyboard_flow", "wcagCriterion": "2.1.2", "expectedIn": "before" },
-   { "ruleId": "focus-obscured-minimum", "module": "keyboard_flow", "wcagCriterion": "2.4.11", "expectedIn": "before" },
-   { "ruleId": "keyboard-no-focus-indicator", "module": "keyboard_flow", "wcagCriterion": "2.4.7", "expectedIn": "before" },
-   { "ruleId": "form-field-placeholder-only-label", "module": "label_analyzer", "wcagCriterion": "4.1.2", "expectedIn": "both" }
+   {
+    "ruleId": "keyboard-trap",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.1.2",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "focus-obscured-minimum",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.4.11",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "keyboard-no-focus-indicator",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.4.7",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "form-field-placeholder-only-label",
+    "module": "label_analyzer",
+    "wcagCriterion": "4.1.2",
+    "expectedIn": "both"
+   }
   ]
  },
  {
@@ -25,8 +65,18 @@
   "architecture": "Custom element з відкритим shadow root",
   "note": "Навмисно лише getComputedStyle/styleSheets-based модулі (contrast_analyzer, motion_detector) — ці РЕКУРСЯТЬ у shadow DOM за задокументованим дизайном. querySelectorAll-based модулі (heading_validator, reading_level, keyboard_flow) свідомо НЕ рекурсять — не частина цього fixture, не регресія.",
   "defects": [
-   { "ruleId": "contrast-insufficient", "module": "contrast_analyzer", "wcagCriterion": "1.4.3", "expectedIn": "before" },
-   { "ruleId": "motion-autoplay-no-control", "module": "motion_detector", "wcagCriterion": "2.2.2", "expectedIn": "before" }
+   {
+    "ruleId": "contrast-insufficient",
+    "module": "contrast_analyzer",
+    "wcagCriterion": "1.4.3",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "motion-autoplay-no-control",
+    "module": "motion_detector",
+    "wcagCriterion": "2.2.2",
+    "expectedIn": "before"
+   }
   ]
  },
  {
@@ -34,16 +84,37 @@
   "architecture": "Div-only верстка без landmark/семантичних тегів",
   "note": "reading-level-above-page-average — ТОЙ САМИЙ текст в before і after (дефект 3.1.5 не 'виправлений' як такий). before: div-обгортка, модуль скоупований на 'article p, main p' і МОВЧИТЬ — документований, 3× підтверджений пробіл (rada.gov.ua, andrewwestley.co.uk), очікувана класифікація СЬОГОДНІ FN, не регресія. after: та сама розмітка всередині <main> — модуль МАЄ побачити.",
   "defects": [
-   { "ruleId": "heading-h1-missing", "module": "heading_validator", "wcagCriterion": "1.3.1", "expectedIn": "before" },
-   { "ruleId": "reading-level-above-page-average", "module": "reading_level", "wcagCriterion": "3.1.5", "expectedIn": "after", "knownGapInBefore": true }
+   {
+    "ruleId": "heading-h1-missing",
+    "module": "heading_validator",
+    "wcagCriterion": "1.3.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "reading-level-above-page-average",
+    "module": "reading_level",
+    "wcagCriterion": "3.1.5",
+    "expectedIn": "after",
+    "knownGapInBefore": true
+   }
   ]
  },
  {
   "page": "narrow-viewport-reflow",
   "architecture": "Фіксована ширина / вузький viewport (320px CSS px)",
   "defects": [
-   { "ruleId": "reflow-horizontal-scroll-320", "module": "reflow_analyzer", "wcagCriterion": "1.4.10", "expectedIn": "before" },
-   { "ruleId": "target-size-too-small", "module": "keyboard_flow", "wcagCriterion": "2.5.8", "expectedIn": "before" }
+   {
+    "ruleId": "reflow-horizontal-scroll-320",
+    "module": "reflow_analyzer",
+    "wcagCriterion": "1.4.10",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "target-size-too-small",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.5.8",
+    "expectedIn": "before"
+   }
   ]
  },
  {
@@ -51,33 +122,133 @@
   "architecture": "Звичайна контентна сторінка (довідковий портал) — правила, що не потребують окремого віджета",
   "note": "Додано 2026-12-22 для дотягування повного rule-level покриття всіх 31 власних ruleId 9 Stage 3-модулів (раніше покрито лише ~12-13 з них). auth-paste-blocked-enhanced/minimum навмисно продемонстровано в ДВОХ різних полях (login-password — без альтернативи, обидва правила; new-password — з кнопкою 'Показати пароль' поруч, лише enhanced) — точна відмінність з auth-accessibility-analyzer.ts.",
   "defects": [
-   { "ruleId": "bypass-blocks-missing", "module": "heading_validator", "wcagCriterion": "2.4.1", "expectedIn": "before" },
-   { "ruleId": "heading-h1-multiple", "module": "heading_validator", "wcagCriterion": "1.3.1", "expectedIn": "before" },
-   { "ruleId": "heading-level-skip", "module": "heading_validator", "wcagCriterion": "1.3.1", "expectedIn": "before" },
-   { "ruleId": "heading-empty-text", "module": "heading_validator", "wcagCriterion": "2.4.6", "expectedIn": "before" },
-   { "ruleId": "heading-like-text-not-marked-up", "module": "heading_validator", "wcagCriterion": "1.3.1", "expectedIn": "before" },
-   { "ruleId": "contrast-non-text-insufficient", "module": "contrast_analyzer", "wcagCriterion": "1.4.11", "expectedIn": "before" },
-   { "ruleId": "resize-text-viewport-unit", "module": "resize_text_analyzer", "wcagCriterion": "1.4.4", "expectedIn": "before" },
-   { "ruleId": "auth-paste-blocked-enhanced", "module": "auth_accessibility_analyzer", "wcagCriterion": "3.3.9", "expectedIn": "before" },
-   { "ruleId": "auth-paste-blocked-minimum", "module": "auth_accessibility_analyzer", "wcagCriterion": "3.3.8", "expectedIn": "before" },
-   { "ruleId": "motion-no-reduced-motion-support", "module": "motion_detector", "wcagCriterion": "2.3.3", "expectedIn": "before" }
+   {
+    "ruleId": "bypass-blocks-missing",
+    "module": "heading_validator",
+    "wcagCriterion": "2.4.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "heading-h1-multiple",
+    "module": "heading_validator",
+    "wcagCriterion": "1.3.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "heading-level-skip",
+    "module": "heading_validator",
+    "wcagCriterion": "1.3.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "heading-empty-text",
+    "module": "heading_validator",
+    "wcagCriterion": "2.4.6",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "heading-like-text-not-marked-up",
+    "module": "heading_validator",
+    "wcagCriterion": "1.3.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "contrast-non-text-insufficient",
+    "module": "contrast_analyzer",
+    "wcagCriterion": "1.4.11",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "resize-text-viewport-unit",
+    "module": "resize_text_analyzer",
+    "wcagCriterion": "1.4.4",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "auth-paste-blocked-enhanced",
+    "module": "auth_accessibility_analyzer",
+    "wcagCriterion": "3.3.9",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "auth-paste-blocked-minimum",
+    "module": "auth_accessibility_analyzer",
+    "wcagCriterion": "3.3.8",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "motion-no-reduced-motion-support",
+    "module": "motion_detector",
+    "wcagCriterion": "2.3.3",
+    "expectedIn": "before"
+   }
   ]
  },
  {
   "page": "cookie-consent-banner",
   "architecture": "Fixed-оверлей банер згоди на cookies (OneTrust/Cookiebot-подібний патерн)",
-  "note": "Додано 2026-12-22. keyboard-trap реалізовано через keydown-перехоплювач Tab (реальний runtime-цикл між двома кнопками, не сам по собі onfocus->focus() — той ризикував би синхронною рекурсією). focus-obscured-enhanced — декоративний бейдж чат-віджета (position:absolute, вищий z-index), що перекриває куток кнопки 'Налаштувати', детерміновано відносно самої кнопки, не прив'язано до висоти банера. Один з трьох 'Детальніше'-посилань категорій одночасно демонструє label-not-in-name (aria-label не містить видимий текст) — легітимний real-world збіг кількох правил на одному елементі, не помилка.",
+  "note": "Додано 2026-12-22. keyboard-trap реалізовано через keydown-перехоплювач Tab (реальний runtime-цикл між двома кнопками, не сам по собі onfocus->focus() — той ризикував би синхронною рекурсією). focus-obscured-enhanced — декоративний бейдж чат-віджета (position:absolute, вищий z-index), що перекриває НИЖНІЙ ПРАВИЙ куток кнопки 'Налаштувати' (виправлено 2026-12-22: спершу стояв на верхньому правому — детектор семплить лише центр + верхній лівий + нижній правий кути боксу, верхній правий кут він не бачить, тож дефект мовчки не ловився; підтверджено реальним скан-прогоном після виправлення). Один з трьох 'Детальніше'-посилань категорій одночасно демонструє label-not-in-name (aria-label не містить видимий текст) — легітимний real-world збіг кількох правил на одному елементі, не помилка.",
   "defects": [
-   { "ruleId": "keyboard-self-blur-on-focus", "module": "keyboard_flow", "wcagCriterion": "2.1.1", "expectedIn": "before" },
-   { "ruleId": "select-change-without-warning", "module": "keyboard_flow", "wcagCriterion": "3.2.2", "expectedIn": "before" },
-   { "ruleId": "focus-appearance-too-thin", "module": "keyboard_flow", "wcagCriterion": "2.4.13", "expectedIn": "before" },
-   { "ruleId": "keyboard-mouse-only-interactive", "module": "keyboard_flow", "wcagCriterion": "2.1.1", "expectedIn": "before" },
-   { "ruleId": "focus-obscured-enhanced", "module": "keyboard_flow", "wcagCriterion": "2.4.12", "expectedIn": "before" },
-   { "ruleId": "keyboard-trap", "module": "keyboard_flow", "wcagCriterion": "2.1.2", "expectedIn": "before" },
-   { "ruleId": "radio-group-not-labelled", "module": "label_analyzer", "wcagCriterion": "1.3.1", "expectedIn": "before" },
-   { "ruleId": "link-text-not-descriptive", "module": "label_analyzer", "wcagCriterion": "2.4.9", "expectedIn": "before" },
-   { "ruleId": "link-text-ambiguous-multiple-targets", "module": "label_analyzer", "wcagCriterion": "2.4.4", "expectedIn": "before" },
-   { "ruleId": "label-not-in-name", "module": "label_analyzer", "wcagCriterion": "2.5.3", "expectedIn": "before" }
+   {
+    "ruleId": "keyboard-self-blur-on-focus",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.1.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "select-change-without-warning",
+    "module": "keyboard_flow",
+    "wcagCriterion": "3.2.2",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "focus-appearance-too-thin",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.4.13",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "keyboard-mouse-only-interactive",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.1.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "focus-obscured-enhanced",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.4.12",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "keyboard-trap",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.1.2",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "radio-group-not-labelled",
+    "module": "label_analyzer",
+    "wcagCriterion": "1.3.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "link-text-not-descriptive",
+    "module": "label_analyzer",
+    "wcagCriterion": "2.4.9",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "link-text-ambiguous-multiple-targets",
+    "module": "label_analyzer",
+    "wcagCriterion": "2.4.4",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "label-not-in-name",
+    "module": "label_analyzer",
+    "wcagCriterion": "2.5.3",
+    "expectedIn": "before"
+   }
   ]
  },
  {
@@ -85,19 +256,85 @@
   "architecture": "Композитна сторінка крамниці (sticky-хедер, карусель, фільтри, картки товарів)",
   "note": "Додано 2026-12-22 — навмисно ПОВТОРЮЄ 12 вже покритих правил у ГЕНУЇННО іншому DOM-патерні (та сама ідея, що вже застосована для contrast-insufficient у static-html+shadow-dom), для додаткової регресійної цінності, не для штучного нарощування кількості. target-size-too-small: два 24×24-ПІСЛЯ-фіксу значки з проміжком (у before — 16×16 впритул, обидва порушують і взаємно скасовують spacing-виняток). focus-obscured-minimum: skip-посилання (поза DOM-порядком під fixed-хедером з вищим z-index) — ПОВНІСТЮ перекрите, тому очікувано спрацьовує РАЗОМ з focus-obscured-enhanced (enhanced — надмножина, той самий код).",
   "defects": [
-   { "ruleId": "heading-h1-missing", "module": "heading_validator", "wcagCriterion": "1.3.1", "expectedIn": "before" },
-   { "ruleId": "heading-level-skip", "module": "heading_validator", "wcagCriterion": "1.3.1", "expectedIn": "before" },
-   { "ruleId": "contrast-insufficient", "module": "contrast_analyzer", "wcagCriterion": "1.4.3", "expectedIn": "before" },
-   { "ruleId": "contrast-non-text-insufficient", "module": "contrast_analyzer", "wcagCriterion": "1.4.11", "expectedIn": "before" },
-   { "ruleId": "focus-obscured-minimum", "module": "keyboard_flow", "wcagCriterion": "2.4.11", "expectedIn": "before" },
-   { "ruleId": "focus-obscured-enhanced", "module": "keyboard_flow", "wcagCriterion": "2.4.12", "expectedIn": "before", "note": "co-fires з focus-obscured-minimum на тому самому елементі — enhanced є надмножиною minimum в коді." },
-   { "ruleId": "keyboard-positive-tabindex", "module": "keyboard_flow", "wcagCriterion": "2.4.3", "expectedIn": "before" },
-   { "ruleId": "target-size-too-small", "module": "keyboard_flow", "wcagCriterion": "2.5.8", "expectedIn": "before" },
-   { "ruleId": "image-alt-generic-or-filename", "module": "label_analyzer", "wcagCriterion": "1.1.1", "expectedIn": "before" },
-   { "ruleId": "form-field-placeholder-only-label", "module": "label_analyzer", "wcagCriterion": "4.1.2", "expectedIn": "before" },
-   { "ruleId": "link-text-not-descriptive", "module": "label_analyzer", "wcagCriterion": "2.4.9", "expectedIn": "before" },
-   { "ruleId": "radio-group-not-labelled", "module": "label_analyzer", "wcagCriterion": "1.3.1", "expectedIn": "before" },
-   { "ruleId": "motion-autoplay-no-control", "module": "motion_detector", "wcagCriterion": "2.2.2", "expectedIn": "before" }
+   {
+    "ruleId": "heading-h1-missing",
+    "module": "heading_validator",
+    "wcagCriterion": "1.3.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "heading-level-skip",
+    "module": "heading_validator",
+    "wcagCriterion": "1.3.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "contrast-insufficient",
+    "module": "contrast_analyzer",
+    "wcagCriterion": "1.4.3",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "contrast-non-text-insufficient",
+    "module": "contrast_analyzer",
+    "wcagCriterion": "1.4.11",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "focus-obscured-minimum",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.4.11",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "focus-obscured-enhanced",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.4.12",
+    "expectedIn": "before",
+    "note": "co-fires з focus-obscured-minimum на тому самому елементі — enhanced є надмножиною minimum в коді."
+   },
+   {
+    "ruleId": "keyboard-positive-tabindex",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.4.3",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "target-size-too-small",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.5.8",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "image-alt-generic-or-filename",
+    "module": "label_analyzer",
+    "wcagCriterion": "1.1.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "form-field-placeholder-only-label",
+    "module": "label_analyzer",
+    "wcagCriterion": "4.1.2",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "link-text-not-descriptive",
+    "module": "label_analyzer",
+    "wcagCriterion": "2.4.9",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "radio-group-not-labelled",
+    "module": "label_analyzer",
+    "wcagCriterion": "1.3.1",
+    "expectedIn": "before"
+   },
+   {
+    "ruleId": "motion-autoplay-no-control",
+    "module": "motion_detector",
+    "wcagCriterion": "2.2.2",
+    "expectedIn": "before"
+   }
   ]
  }
 ]
