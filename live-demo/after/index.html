@@ -7,7 +7,13 @@
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }
   nav { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eee; }
-  .card { border: 1px solid #ddd; padding: 16px; margin: 12px 0; display: inline-block; width: 260px; vertical-align: top; }
+  .card { border: 1px solid #ddd; padding: 16px; margin: 12px 0; display: inline-block; width: 300px; vertical-align: top; }
+
+  /* Фікс (2.5.8 Target Size): усі кнопки, крім .toggle (уже 48×24 за задумом),
+     мінімум 24×24 CSS px — усуває каскадний ефект, коли зробити сусідній
+     елемент фокусованим (напр. .toggle) прибирає spacing-виняток для
+     маленьких кнопок поруч (keyboard-flow.ts analyzeTargetSize). */
+  button:not(.toggle) { min-height: 24px; padding: 4px 10px; box-sizing: border-box; }
 
   /* Фікс: prefers-reduced-motion фолбек */
   .badge-new { display: inline-block; animation: pulse 1.2s infinite; }
@@ -19,6 +25,7 @@
 
   /* Фікс: помітний 3px контрастний outline */
   a.details-link:focus { outline: 3px solid #0b5fff; outline-offset: 2px; }
+  a.details-link { white-space: nowrap; }
 
   .toggle {
     display: inline-block; width: 48px; height: 24px; border-radius: 12px;
@@ -48,22 +55,32 @@
   .gallery img { width: 80px; height: 80px; object-fit: cover; margin: 4px; }
 
   .form-wrapper { position: relative; display: inline-block; }
-  /* Фікс: беджик винесено за межі кнопки, більше не перекриває жодного кута */
+  /* Фікс: беджик зафіксовано у куті viewport (position:fixed) — гарантовано
+     не перекриває жоден сусідній елемент у звичайному потоці документа
+     (попередня спроба зі зсувом -28px випадково наклалась на сусідню
+     кнопку "×" через звичайний inline-потік — negative offset відносно
+     .form-wrapper не ізольований від сусідів по рядку). */
   .chat-badge {
-    position: absolute; top: -8px; left: -28px;
+    position: fixed; top: 8px; right: 8px;
     width: 18px; height: 18px; border-radius: 50%;
     background: #ff5252; z-index: 5;
   }
 </style>
 </head>
 <body>
-  <!-- Фікс: усі 3 елементи навігації мають доступне ім'я -->
+  <!-- Фікс: bypass-blocks-missing — skip-посилання на основний вміст -->
+  <a href="#main-content" class="skip-link">Перейти до основного вмісту</a>
+
+  <!-- Фікс: усі 3 елементи навігації мають доступне ім'я, що МІСТИТЬ
+       видимий текст (label-not-in-name — accessible name має включати
+       видимий текст, не просто бути описовим перефразом) -->
   <nav>
-    <a href="#" aria-label="На головну">Conduit</a>
-    <button aria-label="Відкрити меню">☰</button>
+    <a href="#" aria-label="Conduit — на головну">Conduit</a>
+    <button aria-label="☰ Відкрити меню">☰</button>
     <a href="#" aria-label="Пошук"><svg width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
   </nav>
 
+  <main id="main-content">
   <h1>Тарифні плани SaaS-сервісу</h1>
 
   <!-- Фікс: послідовність h2 → h3, без пропуску рівня; порожній h3 замінено на змістовний -->
@@ -174,8 +191,8 @@
       <!-- Фікс: видимий текст замість порожньої кнопки -->
       <button type="submit">Надіслати</button>
 
-      <!-- Фікс: кнопка більше не відштовхує фокус -->
-      <button aria-label="Закрити повідомлення">×</button>
+      <!-- Фікс: кнопка більше не відштовхує фокус; aria-label містить видимий "×" -->
+      <button aria-label="× Закрити повідомлення">×</button>
 
       <div class="form-wrapper">
         <button id="obscured-submit">Відправити форму</button>
@@ -198,8 +215,9 @@
     <ul><li>Елемент списку в контейнері</li></ul>
     <!-- Фікс: title додано -->
     <iframe src="about:blank" width="200" height="100" title="Порожній демо-фрейм"></iframe>
-    <!-- Фікс: tabindex=0 замість позитивного значення -->
-    <div tabindex="0">Елемент з природним порядком фокусу</div>
+    <!-- Фікс: tabindex=0 замість позитивного значення; padding — щоб мінімум
+         24×24 CSS px (2.5.8), незалежно від сусідньої фокусованості .scroll-box -->
+    <div tabindex="0" style="display: inline-block; padding: 6px 10px;">Елемент з природним порядком фокусу</div>
     <!-- Фікс: tabindex=0 на прокручуваному блоці -->
     <div class="scroll-box" tabindex="0">
       <p>Дуже довгий текст у прокручуваному блоці, тепер досяжний клавіатурою.</p>
@@ -216,12 +234,13 @@
     <button>Перейти до деталей</button>
   </section>
 
+  </main>
+
   <footer>
-    <!-- Фікс: обидві кнопки мають доступне ім'я -->
-    <button aria-label="Facebook">FB</button>
-    <button aria-label="Instagram">IG</button>
-    <!-- Фікс: посилання має доступне ім'я -->
-    <a href="#" aria-label="Twitter">TW</a>
+    <!-- Фікс: усі 3 мають accessible name, що МІСТИТЬ видимий текст -->
+    <button aria-label="FB — Facebook">FB</button>
+    <button aria-label="IG — Instagram">IG</button>
+    <a href="#" aria-label="TW — Twitter">TW</a>
   </footer>
 </body>
 </html>
