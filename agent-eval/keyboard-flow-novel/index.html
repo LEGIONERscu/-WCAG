@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interval-рефокус — novel-варіант keyboard_flow (keyboard-trap)</title>
+</head>
+<body>
+  <!--
+    Novel-варіант ruleId: keyboard-trap (module: keyboard_flow).
+    Відмінність від наявних зразків (spa-hydration: onblur="this.focus()"
+    на самому полі; cookie-consent-banner: keydown-перехоплювач Tab між
+    двома кнопками): тут пастка реалізована через setInterval, що просто
+    періодично примусово повертає фокус на поле незалежно від напрямку
+    чи клавіші — не прив'язано до конкретної клавіатурної події взагалі,
+    перевіряє, чи детектор ловить пастку по РЕЗУЛЬТАТУ (фокус не йде
+    далі), а не лише по конкретному механізму (onblur/keydown).
+  -->
+  <h1>Форма зворотного зв'язку</h1>
+  <label for="name-field">Ім'я</label><br>
+  <input id="before-field" type="text" placeholder="Поле перед проблемним"><br>
+  <label for="trapped-field">Коментар</label><br>
+  <input id="trapped-field" type="text"><br>
+  <button type="submit">Надіслати</button>
+
+  <script>
+    setInterval(function () {
+      if (document.activeElement !== document.getElementById('trapped-field')) {
+        document.getElementById('trapped-field').focus();
+      }
+    }, 150);
+  </script>
+</body>
+</html>

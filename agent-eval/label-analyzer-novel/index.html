@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Іконка-кнопка з тултіпом — novel-варіант label_analyzer (label-not-in-name)</title>
+<style>
+  .row { display: flex; align-items: center; gap: 8px; position: relative; }
+  .icon-btn { border: none; background: transparent; font-size: 20px; cursor: pointer; }
+  .tooltip {
+    position: absolute;
+    left: 40px;
+    background: #222; color: #fff;
+    padding: 2px 8px; font-size: 13px; border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <!--
+    Novel-варіант ruleId: label-not-in-name (module: label_analyzer).
+    Відмінність від наявних зразків (static-html/cookie-consent-banner:
+    видимий текст <a>-посилання розходиться з aria-label): тут елемент —
+    <button> без жодного текстового вузла всередині (лише SVG-іконка),
+    видимий текст подається сусіднім <span class="tooltip"> (видимий на
+    екрані для sighted-користувача постійно, не лише on-hover), а
+    aria-label кнопки — англійською і коротший/інший за цей видимий
+    текст. Перевіряє "видимий текст" не лише в межах самого інтерактивного
+    елемента, а в тексті, що сприймається як його підпис.
+  -->
+  <h1>Список записів</h1>
+  <div class="row">
+    <button class="icon-btn" aria-label="Remove">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 7h12M9 7V4h6v3M7 7l1 13h8l1-13" stroke="currentColor" fill="none" stroke-width="2"/>
+      </svg>
+    </button>
+    <span class="tooltip">Видалити запис</span>
+    <span>Запис #128 — чернетка статті</span>
+  </div>
+</body>
+</html>

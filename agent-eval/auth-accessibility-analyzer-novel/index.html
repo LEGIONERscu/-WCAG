@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keydown-блок — novel-варіант auth_accessibility_analyzer (auth-paste-blocked-minimum)</title>
+</head>
+<body>
+  <!--
+    Novel-варіант ruleId: auth-paste-blocked-minimum (module:
+    auth_accessibility_analyzer). Відмінність від наявного зразка
+    (rule-coverage: onpaste="return false" на полі пароля): тут блокування
+    вставки реалізоване НЕ через paste-подію взагалі, а через keydown-
+    перехоплювач, що робить preventDefault на Ctrl+V / Cmd+V — на полі
+    "Підтвердіть пароль" у формі реєстрації, без жодної альтернативи
+    (show-password чи password-manager-friendly механізму). Перевіряє,
+    чи модуль ловить блокування вставки по РЕЗУЛЬТАТУ (вставка неможлива),
+    а не лише по конкретному onpaste-атрибуту.
+  -->
+  <h1>Реєстрація</h1>
+  <form id="signup-form">
+    <label for="signup-password">Пароль</label><br>
+    <input id="signup-password" type="password"><br>
+
+    <label for="signup-password-confirm">Підтвердіть пароль</label><br>
+    <input id="signup-password-confirm" type="password"><br>
+
+    <button type="submit">Зареєструватися</button>
+  </form>
+
+  <script>
+    document.getElementById('signup-password-confirm').addEventListener('keydown', function (e) {
+      const isPasteShortcut = (e.ctrlKey || e.metaKey) && (e.key === 'v' || e.key === 'V');
+      if (isPasteShortcut) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

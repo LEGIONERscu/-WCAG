@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vmin-клас — novel-варіант resize_text_analyzer (resize-text-viewport-unit)</title>
+<style>
+  /*
+    Novel-варіант ruleId: resize-text-viewport-unit (module: resize_text_analyzer).
+    Відмінність від наявного зразка (rule-coverage: inline
+    style="font-size: 6vw" на <h2>): тут розмір заданий через окремий
+    CSS-клас (не inline) у в'юніт vmin (не vw), на звичайному тексті
+    параграфа, не заголовку — перевіряє, чи модуль ловить і vmin/vmax-
+    варіанти viewport-одиниць, і коли вони задані через клас, не лише
+    inline-style.
+  */
+  .hero-text { font-size: 7vmin; line-height: 1.3; }
+</style>
+</head>
+<body>
+  <h1>Ласкаво просимо</h1>
+  <p class="hero-text">
+    Цей текст масштабується відносно меншої сторони viewport і на
+    вузьких мобільних екранах може стати нечитабельно малим.
+  </p>
+</body>
+</html>

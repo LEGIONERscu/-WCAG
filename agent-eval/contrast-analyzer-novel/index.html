@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS-змінні — novel-варіант contrast_analyzer (contrast-insufficient)</title>
+<style>
+  /*
+    Novel-варіант ruleId: contrast-insufficient (module: contrast_analyzer).
+    Відмінність від наявних зразків (static-html: inline style="color:...";
+    shadow-dom: клас усередині shadow root): тут колір береться через
+    CSS custom property (var()), визначену на :root і прочитану на
+    глибшому вкладеному елементі — перевіряє, чи модуль резолвить
+    getComputedStyle() коректно крізь каскад змінних, а не лише прямий
+    inline/class color.
+  */
+  :root {
+    --surface-bg: #ffffff;
+    --muted-text: #cfcfcf;
+  }
+  body { font-family: sans-serif; background: var(--surface-bg); }
+  .card { padding: 16px; }
+  .card .hint {
+    color: var(--muted-text);
+    background: var(--surface-bg);
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+  <h1>Форма підтвердження</h1>
+  <div class="card">
+    <p>Підтвердіть свою електронну адресу, щоб завершити реєстрацію.</p>
+    <p class="hint">Лист може потрапити у папку "Спам" — перевірте її за відсутності листа протягом 10 хвилин.</p>
+  </div>
+</body>
+</html>

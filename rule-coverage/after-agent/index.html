@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Довідковий портал — приклад (AFTER-AGENT)</title>
+<style>
+  body { font-family: sans-serif; font-size: 16px; color: #222222; background: #ffffff; margin: 0; }
+  header, .content, footer { padding: 16px 24px; }
+  header nav a { margin-right: 16px; }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+  }
+  .skip-link:focus {
+    left: 8px;
+    top: 8px;
+    background: #ffffff;
+    padding: 8px;
+    z-index: 100;
+  }
+  select.region-select {
+    border: 1px solid #767676;
+    background: #ffffff;
+    padding: 6px;
+  }
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .accordion-content.open { max-height: 300px; }
+  @media (prefers-reduced-motion: reduce) {
+    .accordion-content { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до змісту</a>
+  <header>
+    <nav>
+      <a href="/">Головна</a>
+      <a href="/articles">Статті</a>
+      <a href="/contacts">Контакти</a>
+    </nav>
+  </header>
+
+  <main class="content" id="main-content">
+    <h1>Довідковий розділ: доступність у цифрових продуктах</h1>
+    <h2>Вступ</h2>
+    <p>
+      Цей розділ пояснює базові принципи цифрової доступності для нових
+      співробітників команди.
+    </p>
+
+    <h3 style="font-size: 32px; font-weight: 700;">Корисні поради</h3>
+    <ul>
+      <li>Перевіряйте контраст тексту відносно фону</li>
+      <li>Додавайте описові підписи до зображень</li>
+    </ul>
+
+    <h3>Історія стандарту</h3>
+    <p>
+      WCAG 2.0 опубліковано 2008 року, 2.1 — 2018, 2.2 — 2023.
+    </p>
+
+    <h2>Додаткові матеріали</h2>
+    <p>Текст під заголовком.</p>
+
+    <h2>Нормативна база</h2>
+    <h3>Джерела</h3>
+    <p>Повний текст стандарту доступний на сайті W3C.</p>
+
+    <h2 style="font-size: clamp(1.25rem, 4vw, 2rem);">Масштабований підзаголовок</h2>
+    <p>На вузькому viewport цей текст лишається читабельним завдяки clamp().</p>
+
+    <p>
+      Оберіть регіон порталу:
+      <select class="region-select">
+        <option value="ua">Україна</option>
+        <option value="eu">Євросоюз</option>
+      </select>
+    </p>
+
+    <h2>Розгорнути розділ</h2>
+    <button type="button" onclick="document.querySelector('.accordion-content').classList.toggle('open')">
+      Показати деталі
+    </button>
+    <div class="accordion-content open">
+      <p>Деталі розділу, що розгортається з анімацією.</p>
+    </div>
+
+    <h2>Кабінет користувача</h2>
+    <form id="login-form">
+      <h3>Вхід</h3>
+      <label for="login-password">Пароль</label><br>
+      <input id="login-password" type="password"><br>
+      <button type="submit">Увійти</button>
+    </form>
+
+    <form id="change-password-form">
+      <h3>Зміна пароля</h3>
+      <label for="new-password">Новий пароль</label><br>
+      <input id="new-password" type="password"><br>
+      <button type="button" aria-label="Показати пароль">👁</button>
+      <button type="submit">Зберегти</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© Довідковий портал, 2026</p>
+  </footer>
+</body>
+</html>

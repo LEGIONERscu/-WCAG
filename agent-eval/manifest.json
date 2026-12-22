@@ -1,0 +1,74 @@
+[
+ {
+  "page": "heading-validator-novel",
+  "ruleId": "heading-h1-missing",
+  "module": "heading_validator",
+  "wcagCriterion": "1.3.1",
+  "expectedIn": "novel",
+  "note": "Блог-архів: заголовок — <span> всередині div[role=banner], без жодного heading-елемента чи role=heading на сторінці; архітектура списку <article>, відмінна від static-html (h2-замінник) і div-soup-layout (одинарний <div>)."
+ },
+ {
+  "page": "contrast-analyzer-novel",
+  "ruleId": "contrast-insufficient",
+  "module": "contrast_analyzer",
+  "wcagCriterion": "1.4.3",
+  "expectedIn": "novel",
+  "note": "Колір тексту заданий через CSS custom property (var(--muted-text)) на :root, прочитаний на вкладеному елементі — перевіряє резолв getComputedStyle() крізь каскад CSS-змінних, не inline/class color напряму."
+ },
+ {
+  "page": "keyboard-flow-novel",
+  "ruleId": "keyboard-trap",
+  "module": "keyboard_flow",
+  "wcagCriterion": "2.1.2",
+  "expectedIn": "novel",
+  "note": "Пастка реалізована через setInterval(150ms), що примусово повертає фокус незалежно від напрямку/клавіші — не прив'язано до keydown чи onblur, на відміну від обох наявних зразків (spa-hydration, cookie-consent-banner)."
+ },
+ {
+  "page": "label-analyzer-novel",
+  "ruleId": "label-not-in-name",
+  "module": "label_analyzer",
+  "wcagCriterion": "2.5.3",
+  "expectedIn": "novel",
+  "note": "<button> без текстового вузла (лише SVG), видимий підпис — сусідній <span class=\"tooltip\"> постійно на екрані (не on-hover), aria-label англійською й коротший/інший за цей видимий текст."
+ },
+ {
+  "page": "motion-detector-novel",
+  "ruleId": "motion-autoplay-no-control",
+  "module": "motion_detector",
+  "wcagCriterion": "2.2.2",
+  "expectedIn": "novel",
+  "note": "Рух — чиста CSS @keyframes-анімація (infinite) на <div>-каруселі, без <video>/<img> взагалі і без play/pause-контролу чи prefers-reduced-motion."
+ },
+ {
+  "page": "reading-level-novel",
+  "ruleId": "reading-level-above-page-average",
+  "module": "reading_level",
+  "wcagCriterion": "3.1.5",
+  "expectedIn": "novel",
+  "note": "Той самий патерн простий+складний абзац, але у ВКЛАДЕНОМУ <article> (тред коментарів, другий рівень вкладеності), не top-level <main>/<article> як у наявному div-soup-layout."
+ },
+ {
+  "page": "reflow-analyzer-novel",
+  "ruleId": "reflow-horizontal-scroll-320",
+  "module": "reflow_analyzer",
+  "wcagCriterion": "1.4.10",
+  "expectedIn": "novel",
+  "note": "Переповнення на 320px спричинене CSS Grid з фіксованими треками колонок (grid-template-columns: 300px 300px 300px), не шириною одного блочного елемента як у наявному narrow-viewport-reflow."
+ },
+ {
+  "page": "resize-text-analyzer-novel",
+  "ruleId": "resize-text-viewport-unit",
+  "module": "resize_text_analyzer",
+  "wcagCriterion": "1.4.4",
+  "expectedIn": "novel",
+  "note": "font-size заданий через CSS-клас (не inline) у vmin (не vw), на звичайному параграфі, не заголовку."
+ },
+ {
+  "page": "auth-accessibility-analyzer-novel",
+  "ruleId": "auth-paste-blocked-minimum",
+  "module": "auth_accessibility_analyzer",
+  "wcagCriterion": "3.3.8",
+  "expectedIn": "novel",
+  "note": "Блокування вставки реалізоване через keydown-перехоплювач Ctrl+V/Cmd+V (preventDefault), не через onpaste-атрибут як у наявному rule-coverage."
+ }
+]

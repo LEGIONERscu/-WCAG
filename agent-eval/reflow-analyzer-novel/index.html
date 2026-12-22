@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Grid — novel-варіант reflow_analyzer (reflow-horizontal-scroll-320)</title>
+<style>
+  /*
+    Novel-варіант ruleId: reflow-horizontal-scroll-320 (module: reflow_analyzer).
+    Відмінність від наявного зразка (narrow-viewport-reflow: один блок
+    з фіксованою шириною width:600px): тут переповнення на 320px CSS px
+    спричинене НЕ шириною одного елемента, а CSS Grid із фіксованими
+    (не fr/auto) треками колонок — grid-template-columns: 300px 300px
+    300px — сумарно 900px+gap, не вміщується в 320px viewport. Перевіряє,
+    чи модуль ловить переповнення, спричинене grid-розкладкою, а не лише
+    явною шириною блочного елемента.
+  */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 300px 300px 300px;
+    gap: 12px;
+  }
+  .dashboard-grid .panel {
+    border: 1px solid #ddd;
+    padding: 12px;
+  }
+</style>
+</head>
+<body>
+  <h1>Панель показників</h1>
+  <div class="dashboard-grid">
+    <div class="panel">Продажі за тиждень</div>
+    <div class="panel">Активні користувачі</div>
+    <div class="panel">Конверсія</div>
+  </div>
+</body>
+</html>

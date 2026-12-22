@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS-карусель — novel-варіант motion_detector (motion-autoplay-no-control)</title>
+<style>
+  /*
+    Novel-варіант ruleId: motion-autoplay-no-control (module: motion_detector).
+    Відмінність від наявних зразків (shadow-dom, ecommerce-dashboard:
+    завжди <video autoplay> без muted/controls): тут рух — чиста CSS
+    @keyframes-анімація на звичайних <div>, без <video>/<img> взагалі,
+    безкінечна (infinite), без prefers-reduced-motion-фолбека і без
+    жодного елемента керування (play/pause) — перевіряє, чи модуль ловить
+    autoplay-рух за обчисленим CSS (animation-*), а не лише за
+    media-тегами.
+  */
+  .carousel-track {
+    display: flex;
+    width: 200%;
+    animation: slide 6s linear infinite;
+  }
+  .carousel-track .slide {
+    width: 50%;
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; color: #fff;
+  }
+  .carousel-track .slide:nth-child(1) { background: #2563eb; }
+  .carousel-track .slide:nth-child(2) { background: #16a34a; }
+  @keyframes slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .carousel { overflow: hidden; }
+</style>
+</head>
+<body>
+  <h1>Промо-банер</h1>
+  <div class="carousel">
+    <div class="carousel-track">
+      <div class="slide">Знижка 20% на нову колекцію</div>
+      <div class="slide">Безкоштовна доставка від 1000 грн</div>
+    </div>
+  </div>
+</body>
+</html>
