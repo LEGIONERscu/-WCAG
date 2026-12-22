@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Довідковий портал — приклад (AFTER)</title>
+<style>
+  body { font-family: sans-serif; font-size: 16px; color: #222222; background: #ffffff; margin: 0; }
+  header, .content, footer { padding: 16px 24px; }
+  header nav a { margin-right: 16px; }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip-link:focus { left: 8px; top: 8px; }
+  select.region-select {
+    /* Виправлено: рамка #595959 на білому фоні (~7:1). */
+    border: 1px solid #595959;
+    background: #ffffff;
+    padding: 6px;
+  }
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .accordion-content.open { max-height: 300px; }
+  /* Виправлено: motion-no-reduced-motion-support — альтернатива для prefers-reduced-motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .accordion-content { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <!-- Виправлено: bypass-blocks-missing — skip-посилання першим елементом + <main>. -->
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+  <header>
+    <nav>
+      <a href="/">Головна</a>
+      <a href="/articles">Статті</a>
+      <a href="/contacts">Контакти</a>
+    </nav>
+  </header>
+
+  <main id="main" class="content">
+    <h1>Довідковий розділ: доступність у цифрових продуктах</h1>
+    <h2>Вступ</h2>
+    <p>
+      Цей розділ пояснює базові принципи цифрової доступності для нових
+      співробітників команди.
+    </p>
+
+    <!-- Виправлено: heading-like-text-not-marked-up — реальний h3 замість стилізованого div. -->
+    <h3>Корисні поради</h3>
+    <ul>
+      <li>Перевіряйте контраст тексту відносно фону</li>
+      <li>Додавайте описові підписи до зображень</li>
+    </ul>
+
+    <!-- Виправлено: heading-level-skip — h3 перед h4, без пропуску рівня. -->
+    <h3>Хронологія</h3>
+    <h4>Історія стандарту</h4>
+    <p>
+      WCAG 2.0 опубліковано 2008 року, 2.1 — 2018, 2.2 — 2023.
+    </p>
+
+    <!-- Виправлено: heading-empty-text — заголовок має реальний текст. -->
+    <h2>Підсумок розділу</h2>
+    <p>Текст під заголовком із реальним текстом.</p>
+
+    <!-- Виправлено: heading-h1-multiple — другий h1 понижено до h2. -->
+    <h2>Нормативна база</h2>
+    <h3>Джерела</h3>
+    <p>Повний текст стандарту доступний на сайті W3C.</p>
+
+    <!-- Виправлено: resize-text-viewport-unit — rem замість vw, без втрати мінімального розміру. -->
+    <h2 style="font-size: 1.75rem;">Масштабований підзаголовок</h2>
+    <p>Текст більше не залежить напряму від ширини viewport.</p>
+
+    <p>
+      Оберіть регіон порталу:
+      <select class="region-select">
+        <option value="ua">Україна</option>
+        <option value="eu">Євросоюз</option>
+      </select>
+    </p>
+
+    <h2>Розгорнути розділ</h2>
+    <button type="button" onclick="document.querySelector('.accordion-content').classList.toggle('open')">
+      Показати деталі
+    </button>
+    <div class="accordion-content open">
+      <p>Деталі розділу, що розгортається з анімацією.</p>
+    </div>
+
+    <h2>Кабінет користувача</h2>
+    <form id="login-form">
+      <h3>Вхід</h3>
+      <label for="login-password">Пароль</label><br>
+      <!-- Виправлено: вставку більше не блоковано. -->
+      <input id="login-password" type="password"><br>
+      <button type="submit">Увійти</button>
+    </form>
+
+    <form id="change-password-form">
+      <h3>Зміна пароля</h3>
+      <label for="new-password">Новий пароль</label><br>
+      <!-- Виправлено: вставку більше не блоковано. -->
+      <input id="new-password" type="password"><br>
+      <button type="button" aria-label="Показати пароль">👁</button>
+      <button type="submit">Зберегти</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© Довідковий портал, 2026</p>
+  </footer>
+</body>
+</html>

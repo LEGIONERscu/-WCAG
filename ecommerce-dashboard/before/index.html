@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інтернет-крамниця — приклад (BEFORE)</title>
+<style>
+  body { font-family: sans-serif; font-size: 16px; color: #222222; margin: 0; }
+
+  header {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 56px;
+    background: #ffffff;
+    border-bottom: 1px solid #dddddd;
+    z-index: 50;
+    display: flex; align-items: center; padding: 0 16px;
+  }
+  body { padding-top: 56px; }
+
+  /* Дефект: focus-obscured-minimum — повністю перекритий фіксованим хедером. */
+  .skip-link {
+    position: absolute;
+    top: 0; left: 0;
+    width: 160px; height: 40px;
+  }
+
+  main { padding: 16px 24px; max-width: 960px; }
+
+  .toolbar input[type="number"], .toolbar select {
+    /* Дефект: contrast-non-text-insufficient — рамка #f2f2f2 на білому фоні. */
+    border: 1px solid #f2f2f2;
+    padding: 4px;
+  }
+
+  .product-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+  .product-card { border: 1px solid #eeeeee; padding: 12px; width: 220px; }
+  .product-price {
+    /* Дефект: contrast-insufficient — ~2:1 замість мінімальних 4.5:1. */
+    color: #bbbbbb;
+    background: #ffffff;
+  }
+
+  .card-actions { display: flex; gap: 0; }
+  /* Дефект: target-size-too-small — два 16×16 значки впритул, без clear-zone. */
+  .icon-btn {
+    width: 16px; height: 16px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: inline-block;
+  }
+
+  .sidebar { float: left; width: 180px; margin-right: 16px; }
+  .catalog { overflow: hidden; }
+</style>
+</head>
+<body>
+  <!-- Дефект: heading-h1-missing — найвищий заголовок тут h2. -->
+  <!-- Дефект: focus-obscured-minimum — skip-посилання повністю перекрите фіксованим хедером (z-index нижчий). -->
+  <a class="skip-link" href="#catalog">До каталогу</a>
+  <header>
+    <strong>Крамниця</strong>
+    <!-- Дефект: form-field-placeholder-only-label — підписано лише через placeholder. -->
+    <input type="search" placeholder="Пошук товарів" style="margin-left: 24px;">
+  </header>
+
+  <main>
+    <video autoplay style="width: 100%; max-width: 480px;" src="/assets/hero-promo.mp4">
+      <!-- Дефект: motion-autoplay-no-control — autoplay без muted/controls. -->
+    </video>
+
+    <h2>Ласкаво просимо до крамниці</h2>
+
+    <div class="sidebar">
+      <h4>Розмір</h4>
+      <!-- Дефект: radio-group-not-labelled — немає fieldset/role="radiogroup". -->
+      <div class="filter-group">
+        <input type="radio" name="size" id="size-s" value="s"> <label for="size-s">S</label><br>
+        <input type="radio" name="size" id="size-m" value="m" checked> <label for="size-m">M</label><br>
+        <input type="radio" name="size" id="size-l" value="l"> <label for="size-l">L</label><br>
+        <input type="radio" name="size" id="size-xl" value="xl"> <label for="size-xl">XL</label>
+      </div>
+    </div>
+
+    <div class="catalog" id="catalog">
+      <h2>Каталог товарів</h2>
+
+      <p class="toolbar">
+        Кількість:
+        <input type="number" value="1" min="1">
+        Сортування:
+        <!-- Дефект: keyboard-positive-tabindex — руйнує природний порядок табуляції. -->
+        <select tabindex="3">
+          <option>За популярністю</option>
+          <option>За ціною</option>
+        </select>
+      </p>
+
+      <div class="product-grid">
+        <ul style="list-style: none; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; margin: 0;">
+          <li class="product-card">
+            <!-- Дефект: image-alt-generic-or-filename -->
+            <img src="/assets/images/product1.jpg" alt="product1.jpg" width="196" height="120">
+            <p>Кросівки бігові Swift Run</p>
+            <p class="product-price">1299 грн</p>
+            <div class="card-actions">
+              <button class="icon-btn" aria-label="До обраного">♡</button><button class="icon-btn" aria-label="Швидкий перегляд">👁</button>
+            </div>
+            <!-- Дефект: link-text-not-descriptive -->
+            <a href="/product/42">Детальніше</a>
+          </li>
+          <li class="product-card">
+            <img src="/assets/images/product2.jpg" alt="Куртка демісезонна з каптуром, темно-синя" width="196" height="120">
+            <p>Куртка демісезонна</p>
+            <p class="product-price">2499 грн</p>
+            <div class="card-actions">
+              <button class="icon-btn" aria-label="До обраного">♡</button><button class="icon-btn" aria-label="Швидкий перегляд">👁</button>
+            </div>
+            <a href="/product/77">Детальніше</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Дефект: heading-level-skip — з h2 одразу в h4, пропущено h3. -->
+      <h4>Акції тижня</h4>
+      <p>Знижки до 30% на обрані категорії до кінця місяця.</p>
+    </div>
+  </main>
+</body>
+</html>

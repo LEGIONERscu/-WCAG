@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новинний портал з банером cookies — приклад (BEFORE)</title>
+<style>
+  body { font-family: sans-serif; font-size: 16px; color: #222222; margin: 0; }
+  main { padding: 24px; max-width: 720px; }
+
+  #cookie-banner {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: #ffffff;
+    border-top: 1px solid #cccccc;
+    padding: 16px 24px;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+  }
+  #accept-all:focus {
+    /* Дефект: focus-appearance-too-thin — кастомний outline товщиною 1px. */
+    outline: 1px solid #0a7d32;
+  }
+
+  .category-row { margin: 8px 0; }
+
+  /* Дефект: keyboard-mouse-only-interactive — кастомний toggle без клавіатурної підтримки. */
+  .toggle {
+    display: inline-block;
+    width: 40px; height: 20px;
+    background: #cccccc;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+  }
+  .toggle.on { background: #0a7d32; }
+
+  /* Дефект: focus-obscured-enhanced — бейдж чат-віджета перекриває куток кнопки "Налаштувати". */
+  .customize-wrap { position: relative; display: inline-block; }
+  .chat-badge {
+    position: absolute;
+    top: -8px; right: -8px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Новини компанії</h1>
+    <p>Останні оновлення продукту та анонси найближчих релізів.</p>
+  </main>
+
+  <div id="cookie-banner" role="region" aria-label="Налаштування cookies">
+    <!-- Дефект: keyboard-self-blur-on-focus — закриває фокус одразу після отримання. -->
+    <button class="cb-close" aria-label="Закрити банер" onfocus="this.blur()">✕</button>
+
+    <p>Ми використовуємо файли cookie, щоб покращити роботу сайту.</p>
+
+    <p>
+      Мова банера:
+      <!-- Дефект: select-change-without-warning — зміна мови одразу перенаправляє, без підтвердження. -->
+      <select onchange="window.location.href=this.value">
+        <option value="/?lang=uk" selected>Українська</option>
+        <option value="/?lang=en">English</option>
+      </select>
+    </p>
+
+    <p>Рівень згоди:</p>
+    <!-- Дефект: radio-group-not-labelled — group без fieldset/legend чи role="radiogroup". -->
+    <div class="consent-level">
+      <input type="radio" name="consent-level" id="cl-min" value="minimal"> <label for="cl-min">Мінімальний</label><br>
+      <input type="radio" name="consent-level" id="cl-rec" value="recommended" checked> <label for="cl-rec">Рекомендований</label><br>
+      <input type="radio" name="consent-level" id="cl-full" value="full"> <label for="cl-full">Повний</label>
+    </div>
+
+    <div class="category-row">
+      Аналітичні cookies
+      <span class="toggle on" onclick="this.classList.toggle('on')"></span>
+      <!-- Дефект: link-text-not-descriptive + link-text-ambiguous-multiple-targets + label-not-in-name -->
+      <a href="#analytics-details" aria-label="Перейти до розширеної інформації про аналітичні cookie">Детальніше</a>
+    </div>
+    <div class="category-row">
+      Маркетингові cookies
+      <span class="toggle" onclick="this.classList.toggle('on')"></span>
+      <a href="#marketing-details">Детальніше</a>
+    </div>
+    <div class="category-row">
+      Функціональні cookies
+      <span class="toggle on" onclick="this.classList.toggle('on')"></span>
+      <a href="#functional-details">Детальніше</a>
+    </div>
+
+    <p>
+      <button type="button" id="accept-all">Прийняти все</button>
+      <button type="button">Відхилити</button>
+      <span class="customize-wrap">
+        <button type="button" id="customize-btn">Налаштувати</button>
+        <span class="chat-badge" aria-hidden="true">💬</span>
+      </span>
+    </p>
+
+    <!-- Дефект: keyboard-trap — Tab з first-item завжди веде на second-item і назад, безкінечно. -->
+    <p>
+      <button type="button" id="first-item">Зберегти вибір</button>
+      <button type="button" id="second-item">Скасувати</button>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('first-item').addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        document.getElementById('second-item').focus();
+      }
+    });
+    document.getElementById('second-item').addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        document.getElementById('first-item').focus();
+      }
+    });
+  </script>
+</body>
+</html>

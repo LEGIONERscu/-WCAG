@@ -10,6 +10,10 @@
 Stage 3-модулів сканера. `manifest.json` — ground truth (хто писав
 дефекти, той і знає точно, що має спрацювати, а що ні).
 
+Корпус покриває **всі 31 власних `ruleId`** 9 Stage 3-модулів (2026-12-22,
+`rule-coverage`/`cookie-consent-banner`/`ecommerce-dashboard` додано для
+повного rule-level покриття — попередні 5 сторінок покривали ~13 з 31).
+
 ## Структура
 
 | Папка | Архітектура | Дефекти |
@@ -19,6 +23,9 @@ Stage 3-модулів сканера. `manifest.json` — ground truth (хто 
 | `shadow-dom/` | Custom element з відкритим shadow root | contrast-insufficient, motion-autoplay-no-control (навмисно лише ці два — документована межа scope для інших модулів) |
 | `div-soup-layout/` | Div-only верстка без landmark-тегів | heading-h1-missing + задокументований reading_level-пробіл (FN сьогодні, не регресія) |
 | `narrow-viewport-reflow/` | Фіксована ширина / вузький viewport | reflow-horizontal-scroll-320, target-size-too-small |
+| `rule-coverage/` | Звичайна контентна сторінка (довідковий портал) | bypass-blocks-missing, heading-h1-multiple, heading-level-skip, heading-empty-text, heading-like-text-not-marked-up, contrast-non-text-insufficient, resize-text-viewport-unit, auth-paste-blocked-enhanced, auth-paste-blocked-minimum, motion-no-reduced-motion-support |
+| `cookie-consent-banner/` | Fixed-оверлей банер згоди на cookies (OneTrust/Cookiebot-подібний патерн) | keyboard-self-blur-on-focus, select-change-without-warning, focus-appearance-too-thin, keyboard-mouse-only-interactive, focus-obscured-enhanced, keyboard-trap, radio-group-not-labelled, link-text-not-descriptive, link-text-ambiguous-multiple-targets, label-not-in-name |
+| `ecommerce-dashboard/` | Композитна сторінка крамниці (sticky-хедер, карусель, фільтри, картки) | heading-h1-missing, heading-level-skip, contrast-insufficient, contrast-non-text-insufficient, focus-obscured-minimum, focus-obscured-enhanced, keyboard-positive-tabindex, target-size-too-small, image-alt-generic-or-filename, form-field-placeholder-only-label, link-text-not-descriptive, radio-group-not-labelled, motion-autoplay-no-control (навмисний повтор 12 правил у ГЕНУЇННО іншому DOM-патерні — регресійна цінність, не падінг) |
 
 ## Використання
 

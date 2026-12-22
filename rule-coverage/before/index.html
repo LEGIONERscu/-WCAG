@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Довідковий портал — приклад (BEFORE)</title>
+<style>
+  body { font-family: sans-serif; font-size: 16px; color: #222222; background: #ffffff; margin: 0; }
+  header, .content, footer { padding: 16px 24px; }
+  header nav a { margin-right: 16px; }
+  select.region-select {
+    /* Дефект: contrast-non-text-insufficient — рамка #f5f5f5 на білому фоні (~1.02:1). */
+    border: 1px solid #f5f5f5;
+    background: #ffffff;
+    padding: 6px;
+  }
+  .accordion-content {
+    /* Дефект: motion-no-reduced-motion-support — transition є, prefers-reduced-motion ніде не оголошено. */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .accordion-content.open { max-height: 300px; }
+</style>
+</head>
+<body>
+  <!-- Дефект: bypass-blocks-missing — немає ні skip-посилання, ні <main>/role="main". -->
+  <header>
+    <nav>
+      <a href="/">Головна</a>
+      <a href="/articles">Статті</a>
+      <a href="/contacts">Контакти</a>
+    </nav>
+  </header>
+
+  <div class="content">
+    <h1>Довідковий розділ: доступність у цифрових продуктах</h1>
+    <h2>Вступ</h2>
+    <p>
+      Цей розділ пояснює базові принципи цифрової доступності для нових
+      співробітників команди.
+    </p>
+
+    <!-- Дефект: heading-like-text-not-marked-up — стилізований як заголовок текст, не розмічений h1-h6. -->
+    <div style="font-size: 32px; font-weight: 700;">Корисні поради</div>
+    <ul>
+      <li>Перевіряйте контраст тексту відносно фону</li>
+      <li>Додавайте описові підписи до зображень</li>
+    </ul>
+
+    <!-- Дефект: heading-level-skip — з h2 одразу в h4, пропущено h3. -->
+    <h4>Історія стандарту</h4>
+    <p>
+      WCAG 2.0 опубліковано 2008 року, 2.1 — 2018, 2.2 — 2023.
+    </p>
+
+    <!-- Дефект: heading-empty-text — заголовок без тексту. -->
+    <h2></h2>
+    <p>Текст під порожнім заголовком.</p>
+
+    <!-- Дефект: heading-h1-multiple — другий h1 на тій самій сторінці. -->
+    <h1>Нормативна база</h1>
+    <h2>Джерела</h2>
+    <p>Повний текст стандарту доступний на сайті W3C.</p>
+
+    <!-- Дефект: resize-text-viewport-unit — font-size у vw без clamp()/max()-фолбека. -->
+    <h2 style="font-size: 6vw;">Масштабований підзаголовок</h2>
+    <p>На вузькому viewport цей текст може стати нечитабельно малим.</p>
+
+    <p>
+      Оберіть регіон порталу:
+      <select class="region-select">
+        <option value="ua">Україна</option>
+        <option value="eu">Євросоюз</option>
+      </select>
+    </p>
+
+    <h2>Розгорнути розділ</h2>
+    <button type="button" onclick="document.querySelector('.accordion-content').classList.toggle('open')">
+      Показати деталі
+    </button>
+    <div class="accordion-content open">
+      <p>Деталі розділу, що розгортається з анімацією.</p>
+    </div>
+
+    <h2>Кабінет користувача</h2>
+    <form id="login-form">
+      <h3>Вхід</h3>
+      <label for="login-password">Пароль</label><br>
+      <!-- Дефект: auth-paste-blocked-enhanced + auth-paste-blocked-minimum — блокує вставку, альтернативи немає. -->
+      <input id="login-password" type="password" onpaste="return false;"><br>
+      <button type="submit">Увійти</button>
+    </form>
+
+    <form id="change-password-form">
+      <h3>Зміна пароля</h3>
+      <label for="new-password">Новий пароль</label><br>
+      <!-- Дефект: auth-paste-blocked-enhanced — блокує вставку, але є кнопка "Показати пароль" поруч (не minimum). -->
+      <input id="new-password" type="password" onpaste="event.preventDefault();"><br>
+      <button type="button" aria-label="Показати пароль">👁</button>
+      <button type="submit">Зберегти</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>© Довідковий портал, 2026</p>
+  </footer>
+</body>
+</html>
