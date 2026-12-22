@@ -7,7 +7,7 @@
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }
   nav { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eee; }
-  .card { border: 1px solid #ddd; padding: 16px; margin: 12px 0; display: inline-block; width: 300px; vertical-align: top; }
+  .card { border: 1px solid #ddd; padding: 16px; margin: 12px 0; display: inline-block; width: 260px; vertical-align: top; }
 
   /* Фікс (2.5.8 Target Size): усі кнопки, крім .toggle (уже 48×24 за задумом),
      мінімум 24×24 CSS px — усуває каскадний ефект, коли зробити сусідній
@@ -25,7 +25,12 @@
 
   /* Фікс: помітний 3px контрастний outline */
   a.details-link:focus { outline: 3px solid #0b5fff; outline-offset: 2px; }
-  a.details-link { white-space: nowrap; }
+  /* Фікс (повторний, після regress на 320px reflow): display:block, не
+     white-space:nowrap + ширша картка — довший текст лінку вільно
+     переноситься на свій ВЛАСНИЙ рядок, не впливаючи на bounding box
+     кнопки нижче (що й спричиняло хибний focus-obscured-enhanced), і без
+     розширення картки понад 320px reflow-поріг. */
+  a.details-link { display: block; margin: 4px 0; }
 
   .toggle {
     display: inline-block; width: 48px; height: 24px; border-radius: 12px;
