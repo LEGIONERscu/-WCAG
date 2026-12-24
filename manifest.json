@@ -336,5 +336,33 @@
     "expectedIn": "before"
    }
   ]
+ },
+ {
+  "page": "mobile-only-nav",
+  "architecture": "Мобільне бургер-меню та mobile-only елементи, приховані на десктопній ширині через CSS media-query (той самий патерн, що й реальний Webflow w-hide--lg/xl на pomplya.com) — стабільний регресійний fixture для MOBILE_VIEWPORT_PASS (2026-12-23), не для окремого Stage 3-модуля.",
+  "note": "Усі 3 дефекти на елементах з .mobile-only (display:none при min-width:481px) — повністю НЕВИДИМІ й недосяжні фіксованим 1280×720 viewport-ом сканера. Без MOBILE_VIEWPORT_PASS очікується 0/3 (FN по всіх трьох); це регресійний запобіжник саме на той крок, не загальна перевірка keyboard_flow/contrast_analyzer.",
+  "defects": [
+   {
+    "ruleId": "keyboard-no-focus-indicator",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.4.7",
+    "expectedIn": "before",
+    "note": "burger-кнопка (#mobile-menu-toggle) — outline:none на фокусі, жодної іншої візуальної зміни. Той самий клас бага, що знайшов Biscotti CMP на pomplya.com (2026-12-23 бенчмарк)."
+   },
+   {
+    "ruleId": "contrast-non-text-insufficient",
+    "module": "contrast_analyzer",
+    "wcagCriterion": "1.4.11",
+    "expectedIn": "before",
+    "note": "mobile-only CTA-посилання — рамка фокусу є, але контраст ~1.2:1 проти фону (поріг 3:1). Реалізовано через keyboard-flow.ts (focus-time сэмпл), не color-contrast-analyzer.ts напряму."
+   },
+   {
+    "ruleId": "target-size-too-small",
+    "module": "keyboard_flow",
+    "wcagCriterion": "2.5.8",
+    "expectedIn": "before",
+    "note": "3 mobile-only іконки-кнопки 16×16 впритул (той самий розмір/проміжок, що й уже підтверджений кейс у narrow-viewport-reflow/rule-coverage) — тут навмисно повторено на mobile-only елементах, щоб перевірити саме MOBILE_VIEWPORT_PASS, не сам рул (уже покритий)."
+   }
+  ]
  }
 ]
